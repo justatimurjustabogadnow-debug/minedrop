@@ -1,0 +1,446 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #101421;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.game { min-height: 100vh; }
+
+button {
+    cursor: pointer;
+    border: none;
+    background: #eaaa2d;
+    color: #111;
+    font-weight: bold;
+    padding: 13px 18px;
+    border-radius: 9px;
+    transition: .2s;
+}
+
+button:hover:not(:disabled) {
+    background: #ffc34c;
+    transform: translateY(-2px);
+}
+
+button:disabled { opacity: .4; cursor: not-allowed; }
+
+button:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+}
+
+input { font-family: Arial, sans-serif; }
+
+.top {
+    text-align: center;
+    background: #20283a;
+    padding: 22px;
+    border-bottom: 3px solid #eaaa2d;
+}
+
+.top h1 {
+    color: #ffc044;
+    font-size: 36px;
+    margin: 10px 0 20px;
+}
+
+.coins { font-size: 20px; font-weight: bold; }
+
+.navigation {
+    background: #1a2233;
+    padding: 18px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-btn.active {
+    background: #ffc044;
+    outline: 2px solid white;
+}
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 25px 15px 60px;
+}
+
+.page { display: none; text-align: center; }
+.page.active { display: block; animation: appear .3s ease; }
+
+h2 { color: #ffc044; }
+h3 { color: #f5c45b; }
+
+.stats, .battle-stats, .inventory-stats {
+    background: #252f43;
+    border-radius: 14px;
+    padding: 15px;
+    margin: 20px auto;
+    max-width: 600px;
+}
+
+.stats p { margin: 10px; }
+
+.message {
+    min-height: 28px;
+    color: #ffc044;
+    font-size: 17px;
+    margin: 20px;
+}
+
+.mine-switch {
+    background: #252f43;
+    padding: 20px;
+    border-radius: 14px;
+    margin: 20px auto;
+    max-width: 650px;
+}
+
+.mine-switch button { margin: 7px; }
+#mineName { color: #ffc044; font-size: 25px; }
+
+#buyObsidianMineBtn, #obsidianMineBtn { background: #7136a8; color: white; }
+#buySpaceMineBtn, #spaceMineBtn { background: #3156a8; color: white; }
+#normalMineBtn { background: #3689e8; color: white; }
+
+#refreshBlocksBtn {
+    margin: 15px auto;
+    background: #3689e8;
+    color: white;
+}
+
+#mineArea {
+    position: relative;
+    max-width: 650px;
+    margin: 65px auto 20px;
+    padding-top: 15px;
+}
+
+#mineLines { display: flex; flex-direction: column; gap: 12px; }
+
+.mine-line {
+    width: 100%;
+    min-height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    background: #252e40;
+    border: 2px solid transparent;
+    border-radius: 10px;
+    font-size: 30px;
+    padding: 8px;
+}
+
+.mine-line.selected {
+    border-color: #ffc044;
+    background: #354158;
+}
+
+.mine-block {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 45px;
+    background: #37445a;
+    border-radius: 7px;
+    transition: .5s;
+}
+
+.mine-block.destroyed {
+    opacity: 0;
+    transform: translateY(100px) rotate(90deg) scale(.3);
+}
+
+.actions, .battle-actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px;
+}
+
+.pickaxe-animation {
+    display: block;
+    position: absolute;
+    top: -55px;
+    left: 50%;
+    z-index: 5;
+    font-size: 55px;
+    height: 70px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateX(-50%);
+}
+
+.pickaxe-animation.drop { animation: pickaxeDrop .65s ease-in forwards; }
+
+@keyframes pickaxeDrop {
+    0% { opacity: 1; transform: translate(-50%, -100px) rotate(-45deg); }
+    70% { opacity: 1; transform: translate(-50%, 0) rotate(25deg); }
+    100% { opacity: 0; transform: translate(-50%, 20px) rotate(0); }
+}
+
+.cheat-panel {
+    max-width: 400px;
+    margin: 35px auto;
+    padding: 20px;
+    background: #171d2d;
+    border: 2px solid #9b59ff;
+    border-radius: 15px;
+    box-shadow: 0 0 15px #9b59ff33;
+}
+
+.cheat-panel h3 { color: #bd8aff; }
+
+#cheatInput {
+    width: 100%;
+    padding: 13px;
+    border-radius: 8px;
+    border: 2px solid #9b59ff;
+    background: #101421;
+    color: white;
+    margin-bottom: 12px;
+}
+
+#cheatButton { width: 100%; background: #9b59ff; color: white; }
+#cheatMessage { color: #ffc044; min-height: 20px; }
+
+.case-list, .shop-grid, .inventory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 18px;
+    margin: 25px auto;
+}
+
+.case-card, .shop-card, .inventory-item {
+    background: #252f43;
+    border-radius: 14px;
+    padding: 20px;
+    border: 2px solid transparent;
+    transition: .25s;
+}
+
+.case-card:hover, .shop-card:hover {
+    transform: translateY(-5px);
+    border-color: #ffc044;
+}
+
+.case-icon, .shop-icon { font-size: 65px; margin: 10px; }
+
+.result { min-height: 100px; margin: 30px auto; color: #ffc044; }
+
+.case-reel-wrapper {
+    width: 100%;
+    max-width: 650px;
+    overflow: hidden;
+    margin: 25px auto;
+    background: #111827;
+    border: 3px solid #eaaa2d;
+    border-radius: 12px;
+    position: relative;
+}
+
+.case-reel-wrapper::after {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: 4px;
+    height: 100%;
+    top: 0;
+    left: 50%;
+    background: #ffc044;
+    box-shadow: 0 0 15px gold;
+}
+
+.case-reel {
+    display: flex;
+    gap: 8px;
+    padding: 12px;
+    width: max-content;
+    transition: transform 5s cubic-bezier(.08,.75,.12,1);
+}
+
+.case-reel-item {
+    width: 90px;
+    height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #29364d;
+    border: 2px solid #52617b;
+    border-radius: 10px;
+    font-size: 35px;
+}
+
+.case-reel-item small { font-size: 9px; margin-top: 6px; }
+.case-reel-item.winner { background: #51401d; border-color: gold; box-shadow: 0 0 20px gold; }
+
+.case-win { color: gold; animation: winPulse .6s infinite alternate; }
+
+@keyframes winPulse {
+    to { transform: scale(1.1); text-shadow: 0 0 20px gold; }
+}
+
+/* CASE RARITY GLOW */
+.infinity-case {
+    border: 2px solid #a855f7;
+    box-shadow: 0 0 12px #a855f7, inset 0 0 8px #a855f733;
+}
+
+.legendary-case {
+    border: 2px solid #ff3c00;
+    box-shadow: 0 0 12px #ff3c00, inset 0 0 8px #ff8c0033;
+}
+
+.heavenly-case {
+    border: 2px solid #7dd3fc;
+    box-shadow: 0 0 12px #7dd3fc;
+}
+
+.deadly-case {
+    border: 2px solid #ff0000;
+    box-shadow: 0 0 12px #ff0000;
+}
+
+.inventory-item {
+    border: 2px solid #354158;
+    transition: .2s;
+}
+
+.inventory-item:hover { border-color: #eaaa2d; transform: translateY(-4px); }
+.inventory-item.equipped { border: 2px solid #ffc044; background: #343c4e; }
+.item-icon { font-size: 50px; margin: 10px; }
+.inventory-item button { margin-top: 12px; }
+.sell-button { display: block; width: 100%; margin-top: 9px; background: #d94b4b; color: white; }
+.sell-button:hover { background: #ff6262; }
+
+.sword-card {
+    background: #252f43;
+    border: 2px solid #52617b;
+    border-radius: 14px;
+    padding: 20px;
+    transition: .2s;
+}
+
+.battle-stats {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#gameArena {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    height: 430px;
+    margin: 20px auto;
+    overflow: hidden;
+    border: 4px solid #eaaa2d;
+    border-radius: 15px;
+    background-color: #315744;
+    background-image:
+        linear-gradient(45deg, #284b3b 25%, transparent 25%),
+        linear-gradient(-45deg, #284b3b 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #284b3b 75%),
+        linear-gradient(-45deg, transparent 75%, #284b3b 75%);
+    background-size: 50px 50px;
+    background-position: 0 0, 0 25px, 25px -25px, -25px 0;
+}
+
+#gamePlayer, #gameMonster {
+    position: absolute;
+    font-size: 43px;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+    user-select: none;
+    transition: left .07s linear, top .07s linear;
+}
+
+#gamePlayer { left: 20%; top: 50%; }
+#gameMonster { left: 75%; top: 50%; }
+
+.arena-decoration {
+    position: absolute;
+    left: 8%;
+    top: 10%;
+    font-size: 35px;
+    opacity: .8;
+    pointer-events: none;
+}
+
+.decoration-two { left: 85%; top: 10%; }
+
+.health-bar {
+    width: 100%;
+    height: 17px;
+    background: #111827;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.health-fill {
+    height: 100%;
+    width: 100%;
+    background: #e74c3c;
+    transition: width .2s;
+}
+
+.battle-info { max-width: 400px; margin: 15px auto; }
+.controls-info { color: #aab4c5; line-height: 1.8; font-size: 13px; }
+.hit { animation: hit .2s; }
+
+@keyframes hit {
+    50% { opacity: .2; filter: brightness(3); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 600px) {
+    .top h1 { font-size: 28px; }
+    .navigation { gap: 7px; }
+    .nav-btn { padding: 11px 12px; }
+    #gameArena { height: 350px; }
+    .mine-line { gap: 5px; }
+    .mine-block { width: 42px; }
+    .case-list, .shop-grid, .inventory-grid {
+        grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    }
+    .case-card, .shop-card, .inventory-item { padding: 13px; }
+    .actions button, .battle-actions button { width: 100%; }
+}
+
+@media (max-width: 400px) {
+    main { padding-left: 10px; padding-right: 10px; }
+    .mine-block { width: 35px; height: 40px; font-size: 23px; }
+    .mine-line { gap: 4px; }
+}
+
+
+/* INFINITY CASE */
+
+.case-card:has(button[data-case="infinityCase"]) {
+    border: 2px solid #a855ff;
+    box-shadow: 0 0 8px #a855ff;
+}
+
+/* LEGENDARY SWORD CASE */
+
+.case-card:has(button[data-case="godSwordCase"]) {
+    border: 2px solid #ff9100;
+    box-shadow: 0 0 8px #ff9100;
+}

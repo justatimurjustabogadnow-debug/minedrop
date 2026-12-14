@@ -1,0 +1,242 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MINEDROP</title>
+    <link rel="stylesheet" href="style/style.css">
+    <script src="script/script.js" defer></script>
+</head>
+<body>
+<div class="game">
+
+<header class="top">
+    <h1>⛏️ MINEDROP</h1>
+    <div class="coins">💰 <span id="coins">500</span> Coins</div>
+</header>
+
+<nav class="navigation">
+    <button class="nav-btn active" data-page="mining">⛏️ Mining</button>
+    <button class="nav-btn" data-page="cases">🎁 Cases</button>
+    <button class="nav-btn" data-page="inventory">🎒 Inventory</button>
+    <button class="nav-btn" data-page="battle">⚔️ Battle</button>
+    <button class="nav-btn" data-page="shop">🛒 Shop</button>
+</nav>
+
+<main>
+
+<section id="mining" class="page active">
+    <h2>⛏️ MINING</h2>
+
+    <div class="mine-switch">
+        <h3 id="mineName">NORMAL MINE</h3>
+
+        <button id="buyObsidianMineBtn">🌋 BUY OBSIDIAN MINE (10000 Coins)</button>
+        <button id="normalMineBtn">⛏️ NORMAL MINE</button>
+        <button id="obsidianMineBtn">🌋 OBSIDIAN MINE</button>
+
+        <button id="buySpaceMineBtn">🚀 BUY SPACE MINE (50000 Coins)</button>
+        <button id="spaceMineBtn">🌌 ENTER SPACE MINE</button>
+    </div>
+
+    <button id="refreshBlocksBtn">🔄 REFRESH BLOCKS (50 Coins)</button>
+
+    <div class="stats">
+        <p>Pickaxe: <span id="pickaxeName"></span></p>
+        <p>Damage: <span id="damage"></span></p>
+        <p>Pickaxe HP: <span id="pickaxeHP"></span></p>
+    </div>
+
+    <h3>Choose horizontal line</h3>
+
+    <div id="mineArea">
+        <div id="mineLines"></div>
+        <div id="pickaxeAnimation" class="pickaxe-animation">⛏️</div>
+    </div>
+
+    <div class="actions">
+        <button id="dropBtn">DROP PICKAXE</button>
+        <button id="repairBtn">🔧 REPAIR (25 Coins)</button>
+    </div>
+
+    <p id="mineMessage" class="message">Choose a line!</p>
+
+    <div class="cheat-panel">
+        <h3>💻 CHEAT CONSOLE</h3>
+        <input id="cheatInput" placeholder="Enter command..." autocomplete="off">
+        <button id="cheatButton">EXECUTE</button>
+        <p id="cheatMessage"></p>
+    </div>
+</section>
+
+<section id="cases" class="page">
+    <h2>🎁 CASE OPENING</h2>
+    <div class="case-list">
+
+        <div class="case-card">
+            <div class="case-icon">📦</div>
+            <h3>Wooden Case</h3>
+            <p>100 Coins</p>
+            <button class="open-case" data-case="wood">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">🎁</div>
+            <h3>Gold Case</h3>
+            <p>500 Coins</p>
+            <button class="open-case" data-case="gold">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">💎</div>
+            <h3>Diamond Case</h3>
+            <p>1500 Coins</p>
+            <button class="open-case" data-case="diamond">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">🌋</div>
+            <h3>Obsidian Case</h3>
+            <p>5000 Coins</p>
+            <button class="open-case" data-case="obsidianCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">⚔️</div>
+            <h3>Sword Case</h3>
+            <p>300 Coins</p>
+            <button class="open-case" data-case="woodenSwordCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">🔥</div>
+            <h3>Legendary Sword Case</h3>
+            <p>10000 Coins</p>
+            <button class="open-case" data-case="godSwordCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card">
+            <div class="case-icon">♾️</div>
+            <h3>Infinity Case</h3>
+            <p>100000 Coins</p>
+            <button class="open-case" data-case="infinityCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card legendary-case">
+            <div class="case-icon">💥</div>
+            <h3>Infernal Case</h3>
+            <p>125000 Coins</p>
+            <button class="open-case" data-case="infernalCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card heavenly-case">
+            <div class="case-icon">☁️</div>
+            <h3>Heavenly Case</h3>
+            <p>175000 Coins</p>
+            <button class="open-case" data-case="heavenlyCase">OPEN CASE</button>
+        </div>
+
+        <div class="case-card deadly-case">
+            <div class="case-icon">☠️</div>
+            <h3>DEADLY SWORD CASE</h3>
+            <p>1000000 Coins</p>
+            <p>50% WIN / 50% LOSE EVERYTHING</p>
+            <button class="open-case" data-case="deadlySwordCase">RISK IT ALL</button>
+        </div>
+
+    </div>
+    <div id="caseResult" class="result"></div>
+</section>
+
+<section id="inventory" class="page">
+    <h2>🎒 INVENTORY</h2>
+    <div class="inventory-stats">
+        <p>Items owned: <span id="itemCount">0</span></p>
+    </div>
+    <h3>⛏️ PICKAXES</h3>
+    <div id="inventoryItems" class="inventory-grid"></div>
+    <h3>⚔️ SWORDS</h3>
+    <div id="swordInventory" class="inventory-grid"></div>
+</section>
+
+<section id="battle" class="page">
+    <h2>⚔️ MONSTER BATTLE</h2>
+
+    <div class="battle-stats">
+        <div>❤️ Player HP: <span id="playerHP">100/100</span></div>
+        <div>👾 Monster HP: <span id="monsterHP">50/50</span></div>
+    </div>
+
+    <div id="gameArena">
+        <div class="arena-decoration">🌳</div>
+        <div class="arena-decoration decoration-two">🌲</div>
+        <div id="gamePlayer">🧑‍🚀</div>
+        <div id="gameMonster">👾</div>
+    </div>
+
+    <div class="battle-info">
+        <h3 id="monsterName">Slime</h3>
+        <div class="health-bar">
+            <div id="monsterHealth" class="health-fill"></div>
+        </div>
+    </div>
+
+    <div class="battle-actions">
+        <button id="attackBtn">⚔️ ATTACK (SPACE)</button>
+        <button id="newMonsterBtn">🔄 NEW MONSTER</button>
+    </div>
+
+    <p id="battleMessage" class="message">A monster appeared!</p>
+    <p class="controls-info">WASD / ARROWS - MOVE<br>SPACE - ATTACK</p>
+</section>
+
+<section id="shop" class="page">
+    <h2>🛒 SHOP</h2>
+    <h3>⛏️ PICKAXES</h3>
+    <div class="shop-grid" id="pickaxeShop">
+        <div class="shop-card">
+            <div class="shop-icon">🪓</div>
+            <h3>Stone Pickaxe</h3>
+            <p>Damage: 3 | HP: 150</p>
+            <p>250 Coins</p>
+            <button class="buy-item" data-item="stone">BUY</button>
+        </div>
+        <div class="shop-card">
+            <div class="shop-icon">⛏️</div>
+            <h3>Iron Pickaxe</h3>
+            <p>Damage: 7 | HP: 250</p>
+            <p>750 Coins</p>
+            <button class="buy-item" data-item="iron">BUY</button>
+        </div>
+        <div class="shop-card">
+            <div class="shop-icon">💎</div>
+            <h3>Diamond Pickaxe</h3>
+            <p>Damage: 15 | HP: 500</p>
+            <p>2000 Coins</p>
+            <button class="buy-item" data-item="diamond">BUY</button>
+        </div>
+        <div class="shop-card">
+            <div class="shop-icon">🔱</div>
+            <h3>Ruby Pickaxe</h3>
+            <p>Damage: 25 | HP: 800</p>
+            <p>5000 Coins</p>
+            <button class="buy-item" data-item="ruby">BUY</button>
+        </div>
+        <div class="shop-card">
+            <div class="shop-icon">🌟</div>
+            <h3>Mythic Pickaxe</h3>
+            <p>Damage: 50 | HP: 1500</p>
+            <p>15000 Coins</p>
+            <button class="buy-item" data-item="mythic">BUY</button>
+        </div>
+    </div>
+
+    <h3>⚔️ SWORDS</h3>
+    <div id="swordShop" class="shop-grid"></div>
+</section>
+
+</main>
+</div>
+</body>
+</html>
