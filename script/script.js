@@ -13,8 +13,8 @@ const PICKAXES = {
         id: "dirt",
         name: "Dirt Pickaxe",
         damage: 0.5,
-        hp: 30,
-        maxHp: 30,
+        hp: 10,
+        maxHp: 10,
         icon: "🟫",
         rarity: "Trash"
     },
@@ -23,8 +23,8 @@ const PICKAXES = {
         id: "wooden",
         name: "Basic Pickaxe",
         damage: 1,
-        hp: 50,
-        maxHp: 50,
+        hp: 20,
+        maxHp: 20,
         icon: "🪵",
         rarity: "Common"
     },
@@ -33,8 +33,8 @@ const PICKAXES = {
         id: "copper",
         name: "Copper Pickaxe",
         damage: 2,
-        hp: 80,
-        maxHp: 80,
+        hp: 30,
+        maxHp: 30,
         icon: "🟠",
         rarity: "Common"
     },
@@ -43,8 +43,8 @@ const PICKAXES = {
         id: "bone",
         name: "Bone Pickaxe",
         damage: 2,
-        hp: 100,
-        maxHp: 100,
+        hp: 40,
+        maxHp: 40,
         icon: "🦴",
         rarity: "Uncommon"
     },
@@ -53,70 +53,72 @@ const PICKAXES = {
         id: "silver",
         name: "Silver Pickaxe",
         damage: 2.5,
-        hp: 120,
-        maxHp: 120,
+        hp: 50,
+        maxHp: 50,
         icon: "🥈",
         rarity: "Uncommon"
     },
 
     wood: {
         id: "wood", name: "Wooden Pickaxe",
-        damage: 1, hp: 100, maxHp: 100,
+        damage: 1,
+        hp: 60, 
+        maxHp: 60,
         icon: "🪓", rarity: "Common"
     },
     stone: {
         id: "stone", name: "Stone Pickaxe",
-        damage: 3, hp: 150, maxHp: 150,
+        damage: 3, hp: 80, maxHp: 80,
         icon: "🪓", rarity: "Uncommon"
     },
     iron: {
         id: "iron", name: "Iron Pickaxe",
-        damage: 7, hp: 250, maxHp: 250,
+        damage: 7, hp: 90, maxHp: 90,
         icon: "⛏️", rarity: "Rare"
     },
     diamond: {
         id: "diamond", name: "Diamond Pickaxe",
-        damage: 15, hp: 500, maxHp: 500,
+        damage: 15, hp: 100, maxHp: 100,
         icon: "💎", rarity: "Epic"
     },
     ruby: {
         id: "ruby", name: "Ruby Pickaxe",
-        damage: 25, hp: 800, maxHp: 800,
+        damage: 25, hp: 300, maxHp: 300,
         icon: "🔱", rarity: "Legendary"
     },
     mythic: {
         id: "mythic", name: "Mythic Pickaxe",
-        damage: 50, hp: 1500, maxHp: 1500,
+        damage: 50, hp: 500, maxHp: 500,
         icon: "🌟", rarity: "Mythic"
     },
     obsidian: {
         id: "obsidian", name: "Obsidian Pickaxe",
-        damage: 80, hp: 2500, maxHp: 2500,
+        damage: 80, hp: 1200, maxHp: 1200,
         icon: "🌋", rarity: "Legendary"
     },
     emerald: {
         id: "emerald", name: "Emerald Pickaxe",
-        damage: 120, hp: 4000, maxHp: 4000,
+        damage: 120, hp: 1500, maxHp: 1500,
         icon: "🟢", rarity: "Mythic"
     },
     god: {
         id: "god", name: "God Pickaxe",
-        damage: 250, hp: 10000, maxHp: 10000,
+        damage: 250, hp: 5000, maxHp: 5000,
         icon: "⚡", rarity: "Divine"
     },
     infernal: {
         id: "infernal", name: "Infernal Pickaxe",
-        damage: 400, hp: 15000, maxHp: 15000,
+        damage: 400, hp: 7000, maxHp: 700 0,
         icon: "🔥", rarity: "Infernal"
     },
     heavenly: {
         id: "heavenly", name: "Heavenly Pickaxe",
-        damage: 650, hp: 25000, maxHp: 25000,
+        damage: 650, hp: 8000, maxHp: 8000,
         icon: "😇", rarity: "Heavenly"
     },
     infinity: {
         id: "infinity", name: "Infinity Pickaxe",
-        damage: 1000, hp: 50000, maxHp: 50000,
+        damage: 1000, hp: 10000, maxHp: 10000,
         icon: "♾️", rarity: "Infinity"
     }
 };
