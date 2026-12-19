@@ -256,3 +256,22 @@ input {
 @keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.top h1{font-size:28px}.navigation{gap:7px}.nav-btn{padding:11px 12px}#gameArena{height:350px}.mine-line{gap:5px}.mine-block{width:42px}.case-list,.shop-grid,.inventory-grid{grid-template-columns:repeat(auto-fit,minmax(145px,1fr))}.case-card,.shop-card,.inventory-item{padding:13px}.actions button,.battle-actions button{width:100%}}
 @media(max-width:400px){main{padding-left:10px;padding-right:10px}.mine-block{width:35px;height:40px;font-size:23px}.mine-line{gap:4px}}
+
+.deadly-opening {
+  display: none;
+  width: 100%;
+}
+
+.deadly-case.opening .deadly-opening {
+  display: block;
+  animation: appear .4s ease;
+}
+
+.deadly-case {
+  text-align: center;
+}
+
+.deadly-case.opening {
+  border-color: red;
+  box-shadow: 0 0 20px #ff000077;
+}
