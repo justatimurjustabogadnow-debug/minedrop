@@ -1,4 +1,222 @@
+* {
+  box-sizing: border-box;
+}
 
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #101827;
+  color: #f1f5f9;
+  font-family: Arial, sans-serif;
+}
+
+.game {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 20px;
+  background: #1e293b;
+  border: 2px solid #eaaa2d;
+  border-radius: 15px;
+}
+
+.top h1 {
+  margin: 0;
+  color: #ffc044;
+}
+
+.coins {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffd700;
+}
+
+.navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+button {
+  padding: 12px 18px;
+  border: 0;
+  border-radius: 9px;
+  background: #34445e;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .2s;
+}
+
+button:hover {
+  background: #eaaa2d;
+  color: #111827;
+  transform: translateY(-2px);
+}
+
+.nav-btn.active {
+  background: #eaaa2d;
+  color: #111827;
+}
+
+main {
+  padding: 20px;
+  background: #1e293b;
+  border-radius: 15px;
+  border: 1px solid #354158;
+}
+
+.page {
+  display: none;
+  animation: appear .3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  color: #ffc044;
+  border-bottom: 2px solid #354158;
+  padding-bottom: 12px;
+}
+
+.mine-switch,
+.stats,
+.actions,
+.battle-actions,
+.cheat-panel {
+  margin: 20px 0;
+  padding: 15px;
+  background: #263449;
+  border-radius: 12px;
+}
+
+.mine-switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.mine-switch h3 {
+  width: 100%;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+#mineArea {
+  position: relative;
+  min-height: 180px;
+  padding: 15px;
+  background: #111827;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#mineLines {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mine-line {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mine-block {
+  width: 50px;
+  height: 48px;
+  border: 2px solid #52617b;
+  border-radius: 7px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  cursor: pointer;
+}
+
+.mine-block:hover {
+  border-color: #ffc044;
+}
+
+.pickaxe-animation {
+  position: absolute;
+  display: none;
+  font-size: 35px;
+  z-index: 3;
+}
+
+.case-list,
+.shop-grid,
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.case-card,
+.shop-card,
+.inventory-item {
+  padding: 18px;
+  background: #263449;
+  border: 2px solid #354158;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.case-icon {
+  font-size: 42px;
+}
+
+.result,
+.message {
+  min-height: 25px;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+input {
+  padding: 12px;
+  border: 2px solid #52617b;
+  border-radius: 8px;
+  background: #111827;
+  color: white;
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .game {
+    padding: 10px;
+  }
+
+  main {
+    padding: 12px;
+  }
+
+  .top {
+    flex-direction: column;
+    text-align: center;
+  }
+}
 .case-reel-wrapper{width:100%;max-width:650px;overflow:hidden;margin:25px auto;background:#111827;border:3px solid #eaaa2d;border-radius:12px;position:relative}
 .case-reel-wrapper:after{content:"";position:absolute;z-index:2;width:4px;height:100%;top:0;left:50%;background:#ffc044;box-shadow:0 0 15px gold}
 .case-reel{display:flex;gap:8px;padding:12px;width:max-content;transition:transform 5s cubic-bezier(.08,.75,.12,1)}
